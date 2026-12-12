@@ -1,7 +1,5 @@
-// Service Worker — HSK Mastery
-const VERSION = 'v1';
-const CACHE = 'hsk-' + VERSION;
-const ASSETS = [
+const CACHE = 'hsk-v1';
+const PRECACHE = [
   './',
   './index.html',
   './manifest.json',
@@ -12,58 +10,57 @@ const ASSETS = [
   './data/hsk3.json',
   './data/hsk4.json',
   './data/hsk5.json',
-  './data/hsk6.json',
+  './data/hsk6.json'
 ];
 
-self.addEventListener('install', (e) => {
+self.addEventListener('install', e=>{
   e.waitUntil(
-    caches.open(CACHE).then(c =>
-      c.addAll(ASSETS).catch(err => console.warn('Cache addAll partial:', err))
-    )
+    caches.open(CACHE).then(c=>c.addAll(PRECACHE).catch(err=>console.warn('Precache partial',err)))
+      .then(()=>self.skipWaiting())
   );
-  self.skipWaiting();
 });
 
-self.addEventListener('activate', (e) => {
+self.addEventListener('activate', e=>{
   e.waitUntil(
-    caches.keys().then(keys =>
-      Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))
-    )
+    caches.keys().then(keys=>Promise.all(
+      keys.filter(k=>k!==CACHE).map(k=>caches.delete(k))
+    )).then(()=>self.clients.claim())
   );
-  self.clients.claim();
 });
 
-self.addEventListener('fetch', (e) => {
-  if (e.request.method !== 'GET') return;
-  const url = new URL(e.request.url);
-  if (url.origin !== location.origin) return;
+self.addEventListener('fetch', e=>{
+  const req = e.request;
+  if(req.method !== 'GET') return;
+  const url = new URL(req.url);
+  if(url.origin !== location.origin) return;
 
-  // JSON: stale-while-revalidate
-  if (url.pathname.endsWith('.json')) {
-    e.respondWith(
-      caches.open(CACHE).then(async cache => {
-        const cached = await cache.match(e.request);
-        const network = fetch(e.request).then(res => {
-          if (res.ok) cache.put(e.request, res.clone());
-          return res;
-        }).catch(() => null);
-        return cached || network || new Response('{}', { status: 404 });
-      })
-    );
+  if(url.pathname.endsWith('.json')){
+    // stale-while-revalidate
+    e.respondWith((async ()=>{
+      const cache = await caches.open(CACHE);
+      const cached = await cache.match(req);
+      const fetchPromise = fetch(req).then(res=>{
+        if(res.ok) cache.put(req,res.clone());
+        return res;
+      }).catch(()=>cached);
+      return cached || fetchPromise;
+    })());
     return;
   }
 
-  // Everything else: cache-first
-  e.respondWith(
-    caches.match(e.request).then(cached => {
-      if (cached) return cached;
-      return fetch(e.request).then(res => {
-        if (res.ok) {
-          const clone = res.clone();
-          caches.open(CACHE).then(c => c.put(e.request, clone));
-        }
-        return res;
-      }).catch(() => new Response('Offline', { status: 503 }));
-    })
-  );
+  // cache-first with network fallback
+  e.respondWith((async ()=>{
+    const cached = await caches.match(req);
+    if(cached) return cached;
+    try{
+      const res = await fetch(req);
+      if(res.ok){
+        const cache = await caches.open(CACHE);
+        cache.put(req,res.clone());
+      }
+      return res;
+    }catch(err){
+      return new Response('Offline', {status:503, statusText:'Offline'});
+    }
+  })());
 });

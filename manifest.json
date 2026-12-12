@@ -1,7 +1,7 @@
 {
   "name": "Mandarin HSK Mastery",
   "short_name": "HSK Mastery",
-  "description": "Belajar kosakata Mandarin HSK 1–6 secara offline dengan 8 tipe kuis, handwriting, dan spaced repetition.",
+  "description": "Belajar kosakata Mandarin HSK 1-6 offline dengan 8 tipe kuis, handwriting, dan spaced repetition.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -10,7 +10,6 @@
   "background_color": "#f7f8fa",
   "theme_color": "#2563eb",
   "lang": "id",
-  "dir": "ltr",
   "categories": ["education", "productivity"],
   "icons": [
     { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
