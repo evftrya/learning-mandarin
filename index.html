@@ -1181,35 +1181,37 @@ async function initRecognizer(){
   STATE.recognizerStatus = 'loading';
   STATE.recognizerError = null;
 
-  try{
-    const modelUrl = path + '/model.json';
-    const dictUrl  = path + '/dict.txt';
-
-    if(!/^https?:/i.test(path)){
-      const check = await fetch(modelUrl, {method:'HEAD'}).catch(()=>null);
-      if(!check || !check.ok){
-        throw new Error(
-          `Model belum ada di ${path}. ` +
-          `Letakkan model.json, group1-shard1of1.bin, dan dict.txt di folder assets/models/handwriting/.`
-        );
-      }
-    }
-
-    const mod = await import('https://cdn.jsdelivr.net/npm/@zh-keyboard/recognizer/+esm');
-    const RecognizerClass = mod.ZhkRecognizer || mod.default || mod.Recognizer;
-    if(typeof RecognizerClass !== 'function') throw new Error('Modul recognizer tidak valid.');
-
-    STATE.recognizer = new RecognizerClass({
-      modelPath: modelUrl,
-      dictPath: dictUrl,
-    });
-    await STATE.recognizer.initialize();
-    STATE.recognizerStatus = 'ready';
-  }catch(e){
-    STATE.recognizerStatus = 'error';
-    STATE.recognizerError = e.message || String(e);
-    console.error('Recognizer init failed:', e);
+  // Susun kandidat URL — beda struktur CDN vs lokal
+  const candidates = [];
+  if(/\/models$/.test(path)){
+    // CDN: model di /handwrite/, dict di root
+    candidates.push({ model: path + '/handwrite/model.json', dict: path + '/dict.txt' });
+  } else {
+    // Lokal: keduanya di folder yang sama
+    candidates.push({ model: path + '/model.json', dict: path + '/dict.txt' });
+    // Fallback CDN-style
+    candidates.push({ model: path + '/handwrite/model.json', dict: path + '/dict.txt' });
   }
+
+  let lastErr = null;
+  for(const cand of candidates){
+    try{
+      const mod = await import('https://cdn.jsdelivr.net/npm/@zh-keyboard/recognizer/+esm');
+      const Cls = mod.ZhkRecognizer || mod.default || mod.Recognizer;
+      if(typeof Cls !== 'function') throw new Error('Modul recognizer tidak valid.');
+      const r = new Cls({ modelPath: cand.model, dictPath: cand.dict });
+      await r.initialize();
+      STATE.recognizer = r;
+      STATE.recognizerStatus = 'ready';
+      console.log('Recognizer OK:', cand);
+      return;
+    }catch(e){
+      lastErr = e;
+      console.warn('Kandidat gagal:', cand, e);
+    }
+  }
+  STATE.recognizerStatus = 'error';
+  STATE.recognizerError = lastErr ? (lastErr.message || String(lastErr)) : 'Unknown';
 }
 
 // ===== BACKUP / RESTORE / RESET =====
