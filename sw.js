@@ -1,5 +1,5 @@
 // Service Worker — HSK Mastery
-const VERSION = 'v3';
+const VERSION = 'v4';
 const CACHE = 'hsk-' + VERSION;
 const ASSETS = [
   './',

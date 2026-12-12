@@ -1132,13 +1132,20 @@ function initCanvas(canvas, vocab, previewChar){
   const strokeColor = isDark ? '#f1f5f9' : '#111827';
   const previewColor = isDark ? 'rgba(148,163,184,0.22)' : 'rgba(107,114,128,0.18)';
 
-  function drawBase(){
+    function drawBase(){
     ctx.fillStyle = bgColor;
     ctx.fillRect(0, 0, canvas.width, canvas.height);
     if(previewChar){
       ctx.save();
       ctx.fillStyle = previewColor;
-      ctx.font = `bold ${canvas.width * 0.68}px "PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",serif`;
+      
+      // Hitung ukuran font dinamis berdasarkan jumlah karakter
+      const len = previewChar.length;
+      const maxFontSize = canvas.width * 0.68;            // Batas maksimal (untuk 1 karakter)
+      const targetWidth = canvas.width * 0.85;            // Maksimal lebar area teks
+      const fontSize = Math.min(maxFontSize, targetWidth / len); 
+      
+      ctx.font = `bold ${fontSize}px "PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",serif`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText(previewChar, canvas.width/2, canvas.height/2 + canvas.width*0.03);
