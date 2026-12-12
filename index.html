@@ -1132,23 +1132,28 @@ function initCanvas(canvas, vocab, previewChar){
   const strokeColor = isDark ? '#f1f5f9' : '#111827';
   const previewColor = isDark ? 'rgba(148,163,184,0.22)' : 'rgba(107,114,128,0.18)';
 
-    function drawBase(){
+      function drawBase(){
     ctx.fillStyle = bgColor;
     ctx.fillRect(0, 0, canvas.width, canvas.height);
     if(previewChar){
       ctx.save();
       ctx.fillStyle = previewColor;
       
-      // Hitung ukuran font dinamis berdasarkan jumlah karakter
-      const len = previewChar.length;
-      const maxFontSize = canvas.width * 0.68;            // Batas maksimal (untuk 1 karakter)
-      const targetWidth = canvas.width * 0.85;            // Maksimal lebar area teks
-      const fontSize = Math.min(maxFontSize, targetWidth / len); 
+      const maxWidth = canvas.width * 0.82; // Batasi lebar maksimal 82% dari kanvas
+      let fontSize = canvas.width * 0.68;   // Ukuran awal
+      const fontFamily = `"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif`;
       
-      ctx.font = `bold ${fontSize}px "PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",serif`;
+      // Perkecil font secara otomatis sampai lebar teks muat di kanvas
+      do {
+        ctx.font = `bold ${fontSize}px ${fontFamily}`;
+        if (ctx.measureText(previewChar).width <= maxWidth) break;
+        fontSize -= 2;
+      } while (fontSize > 10);
+      
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText(previewChar, canvas.width/2, canvas.height/2 + canvas.width*0.03);
+      // Posisikan tepat di tengah
+      ctx.fillText(previewChar, canvas.width/2, canvas.height/2);
       ctx.restore();
     }
   }
