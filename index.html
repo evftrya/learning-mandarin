@@ -13,7 +13,6 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.svg">
 <title>Mandarin HSK Mastery</title>
-<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
 <script>
 (function(){
   try {
@@ -23,6 +22,7 @@
   } catch(e){ document.documentElement.setAttribute('data-theme','light'); }
 })();
 </script>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
 <style>
 :root{
   --bg:#f7f8fa;--bg-elev:#fff;--bg-subtle:#eef1f5;--border:#e5e7eb;--border-strong:#d1d5db;
@@ -151,7 +151,7 @@ canvas{display:block;width:100%;max-width:400px;height:auto;aspect-ratio:1;borde
 .empty{text-align:center;padding:40px 20px;color:var(--text-muted)}
 .empty-icon{font-size:48px;margin-bottom:8px;opacity:.6}
 .quiz-type-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}
-@media(min-width:640px){.quiz-type-grid{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:640px){.quiz-type-grid{grid-template-columns:repeat(3,1fr)}}
 .quiz-type-toggle{display:flex;flex-direction:column;gap:4px;padding:12px;background:var(--bg-subtle);border:1.5px solid transparent;border-radius:var(--radius-sm);text-align:left;transition:all var(--transition);cursor:pointer}
 .quiz-type-toggle:hover{background:var(--border)}
 .quiz-type-toggle.active{background:var(--accent-light);border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-ring)}
@@ -204,7 +204,7 @@ const ASPECTS = ['pinyin','meaning','recognition','writing'];
 const ASPECT_LABELS = {pinyin:'Pinyin',meaning:'Arti',recognition:'Karakter',writing:'Menulis'};
 const LS = { level:'hsk_current_level', theme:'hsk_theme', recogPath:'hsk_recognizer_path' };
 const DEFAULT_RECOG_PATH = './assets/models/handwriting';
-const QUIZ_KEY = 'hsk_active_quiz';
+const QUIZ_KEY = 'hsk_active_quiz_v2';
 
 // ===== INDEXEDDB =====
 const DB = (() => {
@@ -342,9 +342,7 @@ async function switchLevel(){
   render();
 }
 
-// ==== LANJUT KE BAGIAN 2 ====
-// ==== BAGIAN 2 — RENDER, HANDLERS, QUIZ ENGINE ====
-
+// ===== RENDER =====
 function render(){
   const main = document.getElementById('main');
   if(STATE.currentView==='dashboard') main.innerHTML = renderDashboard();
@@ -414,7 +412,7 @@ function renderDashboard(){
     </div>`;
 }
 
-// ===== VOCABULARY LIST =====
+// ===== VOCABULARY =====
 function renderVocabulary(){
   const filter = document.getElementById('vocabFilter')?.value || 'all';
   const search = (document.getElementById('vocabSearch')?.value || '').toLowerCase();
@@ -487,9 +485,21 @@ function showVocabDetail(id){
 // ===== QUIZ LAUNCHER =====
 function renderQuizLauncher(){
   const q = STATE.quiz;
-  const activeType = q ? (q.forcedType || (q.pool === 'mix' ? 8 : null)) : null;
+  const activeType = q ? (q.forcedType || (q.pool === 'mix' ? 9 : null)) : null;
   const activePool = q ? q.pool : null;
   const isForced = q && q.forcedType;
+
+  const toggleLabels = {
+    1:['Kuis 1','Arti dari Pinyin'],
+    2:['Kuis 2','Pinyin dari Arti'],
+    3:['Kuis 3','Karakter dari Pinyin+Arti'],
+    4:['Kuis 4','Karakter dari Pinyin'],
+    5:['Kuis 5','Karakter dari Arti'],
+    6:['Kuis 6','Menulis + Panduan'],
+    7:['Kuis 7','Menulis Pinyin'],
+    8:['Kuis 8','Menulis Arti'],
+    9:['Mix','Mix Quiz'],
+  };
 
   return `
     <div class="card">
@@ -498,12 +508,13 @@ function renderQuizLauncher(){
 
       <h3 style="margin-top:20px">Pilih Tipe Kuis</h3>
       <div class="quiz-type-grid">
-        ${[1,2,3,4,5,6,7,8].map(t=>`
-          <button class="quiz-type-toggle ${activeType === t ? 'active' : ''}" data-quiz="${t}">
-            <span class="toggle-num">${t === 8 ? 'Mix' : 'Kuis ' + t}</span>
-            <span class="toggle-name">${t === 8 ? 'Mix Quiz' : typeName(t)}</span>
-          </button>
-        `).join('')}
+        ${[1,2,3,4,5,6,7,8,9].map(t=>{
+          const [num, name] = toggleLabels[t];
+          return `<button class="quiz-type-toggle ${activeType === t ? 'active' : ''}" data-quiz="${t}">
+            <span class="toggle-num">${num}</span>
+            <span class="toggle-name">${name}</span>
+          </button>`;
+        }).join('')}
       </div>
 
       <h3 style="margin-top:20px">Sumber Kata</h3>
@@ -637,6 +648,13 @@ function renderSettings(){
       </div>
     </div>
     <div class="card">
+      <h3>Perbaiki Aplikasi</h3>
+      <p class="muted">Jika data tidak ter-update setelah pembaruan aplikasi, klik tombol ini. Progres belajarmu tetap aman.</p>
+      <div class="btn-row">
+        <button class="btn secondary" data-action="forceUpdate">Hapus Cache & Muat Ulang</button>
+      </div>
+    </div>
+    <div class="card">
       <h3 style="color:var(--red)">Hapus Semua Progres</h3>
       <p class="muted">Tindakan ini tidak dapat dibatalkan.</p>
       <div class="btn-row"><button class="btn danger" data-action="resetAll">Hapus Semua Data</button></div>
@@ -689,6 +707,7 @@ function attachHandlers(){
     };
     if(a==='backup') b.onclick = doBackup;
     if(a==='restore') b.onclick = ()=>document.getElementById('restoreFile').click();
+    if(a==='forceUpdate') b.onclick = doForceUpdate;
     if(a==='resetAll') b.onclick = doReset;
     if(a==='toggleTheme') b.onclick = toggleTheme;
   });
@@ -744,13 +763,13 @@ function startQuiz(mode){
 function handleTypeToggle(type){
   const q = STATE.quiz;
   if(q){
-    const isSame = (type === 8 && q.pool === 'mix' && !q.forcedType) || (type === q.forcedType);
+    const isSame = (type === 9 && q.pool === 'mix' && !q.forcedType) || (type === q.forcedType);
     if(isSame) return;
     if(Object.keys(q.answers||{}).length > 0){
       if(!confirm('Mulai kuis baru? Progres kuis saat ini akan hilang.')) return;
     }
   }
-  if(type === 8){
+  if(type === 9){
     startQuiz('mix');
   } else {
     const pool = pickWeakVocabulary(STATE.vocabulary, 15);
@@ -764,7 +783,7 @@ function buildQuiz(vocabs,pool,forcedType){
     if(!type){
       const p = STATE.progress.get(v.id);
       const weakest = ASPECTS.slice().sort((a,b)=>p.scores[a]-p.scores[b])[0];
-      const map = {pinyin:[1,2,4], meaning:[1,2,5], recognition:[3,4,5], writing:[6,7]};
+      const map = {pinyin:[1,2,4], meaning:[1,2,5], recognition:[3,4,5], writing:[6,7,8]};
       const opts = map[weakest] || [1,2,3,4,5];
       type = opts[Math.floor(Math.random()*opts.length)];
     }
@@ -780,9 +799,17 @@ function buildQuiz(vocabs,pool,forcedType){
 }
 
 function typeName(t){
-  return {1:'Arti dari Pinyin',2:'Pinyin dari Arti',3:'Karakter dari Pinyin+Arti',
-    4:'Karakter dari Pinyin',5:'Karakter dari Arti',6:'Menulis dari Pinyin',
-    7:'Menulis dari Arti',8:'Mix Quiz'}[t] || 'Kuis';
+  return {
+    1:'Arti dari Pinyin',
+    2:'Pinyin dari Arti',
+    3:'Karakter dari Pinyin+Arti',
+    4:'Karakter dari Pinyin',
+    5:'Karakter dari Arti',
+    6:'Menulis dengan Panduan',
+    7:'Menulis dari Pinyin',
+    8:'Menulis dari Arti',
+    9:'Mix Quiz'
+  }[t] || 'Kuis';
 }
 
 // ===== QUIZ PERSISTENCE =====
@@ -845,8 +872,9 @@ function renderQuiz(){
   else if(type===3) inner = quizTypeKarakterDariPinyinArti(vocab);
   else if(type===4) inner = quizTypeKarakterDariPinyin(vocab);
   else if(type===5) inner = quizTypeKarakterDariArti(vocab);
-  else if(type===6) inner = quizTypeTulisDariPinyin(vocab);
-  else if(type===7) inner = quizTypeTulisDariArti(vocab);
+  else if(type===6) inner = quizTypeTulisDenganPanduan(vocab);
+  else if(type===7) inner = quizTypeTulisDariPinyin(vocab);
+  else if(type===8) inner = quizTypeTulisDariArti(vocab);
 
   const isLast = q.index === total - 1;
   const nextLabel = isLast ? 'Selesai' : 'Lanjut →';
@@ -885,7 +913,7 @@ function showAnsweredState(vocab, type, answer){
     const btn = document.querySelector('#quizArea [data-action="submitPinyin"]');
     if(btn) btn.disabled = true;
     showFeedbackStatic(answer.correct, `Jawaban benar: ${vocab.pinyin}`);
-  } else if(type===6 || type===7){
+  } else if(type===6 || type===7 || type===8){
     showFeedbackStatic(answer.correct, answer.feedbackMsg || '');
     const submit = document.querySelector('#quizArea [data-action="submitWriting"]');
     if(submit) submit.disabled = true;
@@ -938,6 +966,12 @@ function quizTypeKarakterDariArti(v){
     <div style="margin-top:16px">${opts.map(o=>
       `<button class="option" data-answer="${o.id}"><span class="hanzi-big">${o.hanzi}</span></button>`).join('')}</div>`;
 }
+function quizTypeTulisDenganPanduan(v){
+  return handwritingQuizUI(
+    `<div class="quiz-question pinyin">${v.pinyin}</div>
+     <p class="muted" style="text-align:center">Tulis karakter Hanzi. Karakter samar di kanvas adalah panduan.</p>`
+  );
+}
 function quizTypeTulisDariPinyin(v){
   return handwritingQuizUI(`<div class="quiz-question pinyin">${v.pinyin}</div>
     <p class="muted" style="text-align:center">Tulis karakter Hanzi untuk pinyin di atas.</p>`);
@@ -984,7 +1018,10 @@ function bindQuizHandlers(vocab,type){
     if(inputEl) inputEl.addEventListener('keydown', e=>{ if(e.key==='Enter') pinBtn.click(); });
   }
   const canvas = document.getElementById('writeCanvas');
-  if(canvas) initCanvas(canvas, vocab);
+  if(canvas){
+    const preview = (type === 6) ? vocab.hanzi : null;
+    initCanvas(canvas, vocab, preview);
+  }
 
   const exit = area.querySelector('[data-action="exitQuiz"]');
   if(exit) exit.onclick = ()=>{ setView('quiz'); };
@@ -1087,19 +1124,32 @@ function renderQuizResult(){
   };
 }
 
-// ==== LANJUT KE BAGIAN 3 ====
-
-// ==== BAGIAN 3 — HANDWRITING, RECOGNIZER, BACKUP, PWA, INIT ====
-
 // ===== HANDWRITING CANVAS =====
-function initCanvas(canvas, vocab){
+function initCanvas(canvas, vocab, previewChar){
   const ctx = canvas.getContext('2d');
   const isDark = document.documentElement.getAttribute('data-theme')==='dark';
   const bgColor = isDark ? '#1e293b' : '#fff';
   const strokeColor = isDark ? '#f1f5f9' : '#111827';
-  ctx.fillStyle = bgColor; ctx.fillRect(0,0,canvas.width,canvas.height);
+  const previewColor = isDark ? 'rgba(148,163,184,0.22)' : 'rgba(107,114,128,0.18)';
+
+  function drawBase(){
+    ctx.fillStyle = bgColor;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    if(previewChar){
+      ctx.save();
+      ctx.fillStyle = previewColor;
+      ctx.font = `bold ${canvas.width * 0.68}px "PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(previewChar, canvas.width/2, canvas.height/2 + canvas.width*0.03);
+      ctx.restore();
+    }
+  }
+  drawBase();
+
   ctx.lineWidth = 6; ctx.lineCap='round'; ctx.lineJoin='round'; ctx.strokeStyle = strokeColor;
   let strokes = [], current = [], drawing = false;
+
   function getPos(e){
     const r = canvas.getBoundingClientRect();
     const t = e.touches ? e.touches[0] : e;
@@ -1110,11 +1160,12 @@ function initCanvas(canvas, vocab){
   function end(e){ if(!drawing) return; e.preventDefault(); drawing=false; if(current.length){ strokes.push(current); current=[]; } }
   canvas.onmousedown=start; canvas.onmousemove=move; canvas.onmouseup=end; canvas.onmouseleave=end;
   canvas.ontouchstart=start; canvas.ontouchmove=move; canvas.ontouchend=end;
+
   canvas.__strokes = ()=>strokes;
-  canvas.__clear = ()=>{ strokes=[]; current=[]; ctx.fillStyle=bgColor; ctx.fillRect(0,0,canvas.width,canvas.height); };
+  canvas.__clear = ()=>{ strokes=[]; current=[]; drawBase(); };
   canvas.__undo = ()=>{ strokes.pop(); redraw(); };
   function redraw(){
-    ctx.fillStyle=bgColor; ctx.fillRect(0,0,canvas.width,canvas.height);
+    drawBase();
     ctx.strokeStyle=strokeColor; ctx.lineWidth=6; ctx.lineCap='round'; ctx.lineJoin='round';
     for(const s of strokes){
       if(s.length<2) continue;
@@ -1123,6 +1174,7 @@ function initCanvas(canvas, vocab){
       ctx.stroke();
     }
   }
+
   const area = document.getElementById('quizArea');
   const undo = area.querySelector('[data-action="undoStroke"]');
   const clear = area.querySelector('[data-action="clearCanvas"]');
@@ -1171,7 +1223,6 @@ async function handleWritingSubmit(canvas, vocab){
 
 // ===== RECOGNIZER (default path) =====
 async function initRecognizer(){
-  // Ambil path dari setelan (default: ./assets/models/handwriting)
   let path = DEFAULT_RECOG_PATH;
   try{
     const saved = localStorage.getItem(LS.recogPath);
@@ -1186,28 +1237,26 @@ async function initRecognizer(){
     const modelUrl = path + '/model.json';
     const dictUrl  = path + '/dict.txt';
 
-    // Cek dulu apakah file lokal benar-benar ada (mencegah error 404)
-    const check = await fetch(modelUrl, {method:'HEAD'}).catch(()=>null);
-    if(!check || !check.ok){
-      throw new Error(`File model tidak ditemukan di ${modelUrl}. Pastikan foldernya benar.`);
+    if(!/^https?:/i.test(path)){
+      const check = await fetch(modelUrl, {method:'HEAD'}).catch(()=>null);
+      if(!check || !check.ok){
+        throw new Error(
+          `Model belum ada di ${path}. ` +
+          `Letakkan model.json, group1-shard1of1.bin, dan dict.txt di folder assets/models/handwriting/.`
+        );
+      }
     }
 
-    // Impor library dari CDN (hanya library-nya saja)
     const mod = await import('https://cdn.jsdelivr.net/npm/@zh-keyboard/recognizer/+esm');
     const RecognizerClass = mod.ZhkRecognizer || mod.default || mod.Recognizer;
-    
-    if(typeof RecognizerClass !== 'function') throw new Error('Modul recognizer gagal dimuat.');
+    if(typeof RecognizerClass !== 'function') throw new Error('Modul recognizer tidak valid.');
 
-    // Inisialisasi dengan file LOKAL kamu
     STATE.recognizer = new RecognizerClass({
       modelPath: modelUrl,
       dictPath: dictUrl,
     });
-    
     await STATE.recognizer.initialize();
     STATE.recognizerStatus = 'ready';
-    console.log('✅ Recognizer lokal berhasil dimuat!');
-
   }catch(e){
     STATE.recognizerStatus = 'error';
     STATE.recognizerError = e.message || String(e);
@@ -1241,6 +1290,21 @@ async function doRestore(e){
     toast('Restore berhasil. Halaman dimuat ulang...', 'success');
     setTimeout(()=>location.reload(), 800);
   }catch(err){ toast('Gagal restore: '+err.message, 'error'); }
+}
+async function doForceUpdate(){
+  if(!confirm('Hapus cache aplikasi? Progres belajarmu tetap aman.')) return;
+  try {
+    if('caches' in window){
+      const keys = await caches.keys();
+      await Promise.all(keys.map(k=>caches.delete(k)));
+    }
+    if('serviceWorker' in navigator){
+      const regs = await navigator.serviceWorker.getRegistrations();
+      await Promise.all(regs.map(r=>r.unregister()));
+    }
+    toast('Cache dibersihkan, memuat ulang...', 'success');
+    setTimeout(()=>window.location.reload(true), 800);
+  } catch(e){ toast('Gagal: ' + e.message, 'error'); }
 }
 async function doReset(){
   if(!confirm('Hapus SEMUA progres? Tindakan tidak dapat dibatalkan.')) return;
@@ -1314,8 +1378,20 @@ try{
 
 // ===== SERVICE WORKER =====
 if('serviceWorker' in navigator){
-  window.addEventListener('load', ()=>{
-    navigator.serviceWorker.register('sw.js').catch(err=>console.warn('SW reg:', err));
+  window.addEventListener('load', async ()=>{
+    try {
+      const reg = await navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' });
+      reg.addEventListener('updatefound', () => {
+        const newSW = reg.installing;
+        if (!newSW) return;
+        newSW.addEventListener('statechange', () => {
+          if (newSW.state === 'installed' && navigator.serviceWorker.controller) {
+            toast('Versi baru tersedia, memuat ulang...', 'info');
+            setTimeout(() => window.location.reload(), 1200);
+          }
+        });
+      });
+    } catch(err) { console.warn('SW reg:', err); }
   });
 }
 
