@@ -1,0 +1,27 @@
+{
+  "level": 5,
+  "standard": "HSK 2.0",
+  "note": "STARTER 20/1300. Jalankan build_hsk.py untuk melengkapi.",
+  "vocabulary": [
+    {"id":"hsk5_001","hanzi":"爱心","pinyin":"àixīn","meaning_id":"kasih sayang","part_of_speech":"nomina"},
+    {"id":"hsk5_002","hanzi":"安慰","pinyin":"ānwèi","meaning_id":"menghibur","part_of_speech":"verba"},
+    {"id":"hsk5_003","hanzi":"安装","pinyin":"ānzhuāng","meaning_id":"memasang","part_of_speech":"verba"},
+    {"id":"hsk5_004","hanzi":"岸","pinyin":"àn","meaning_id":"tepi (sungai/laut)","part_of_speech":"nomina"},
+    {"id":"hsk5_005","hanzi":"把握","pinyin":"bǎwò","meaning_id":"pegangan; keyakinan","part_of_speech":"nomina; verba"},
+    {"id":"hsk5_006","hanzi":"摆","pinyin":"bǎi","meaning_id":"meletakkan; mengayun","part_of_speech":"verba"},
+    {"id":"hsk5_007","hanzi":"办理","pinyin":"bànlǐ","meaning_id":"mengurus","part_of_speech":"verba"},
+    {"id":"hsk5_008","hanzi":"棒","pinyin":"bàng","meaning_id":"hebat; tongkat","part_of_speech":"adjektiva; nomina"},
+    {"id":"hsk5_009","hanzi":"包裹","pinyin":"bāoguǒ","meaning_id":"paket","part_of_speech":"nomina"},
+    {"id":"hsk5_010","hanzi":"包含","pinyin":"bāohán","meaning_id":"mengandung","part_of_speech":"verba"},
+    {"id":"hsk5_011","hanzi":"包括","pinyin":"bāokuò","meaning_id":"termasuk","part_of_speech":"verba"},
+    {"id":"hsk5_012","hanzi":"宝贝","pinyin":"bǎobèi","meaning_id":"sayang (panggilan); harta","part_of_speech":"nomina"},
+    {"id":"hsk5_013","hanzi":"宝贵","pinyin":"bǎoguì","meaning_id":"berharga","part_of_speech":"adjektiva"},
+    {"id":"hsk5_014","hanzi":"保持","pinyin":"bǎochí","meaning_id":"mempertahankan","part_of_speech":"verba"},
+    {"id":"hsk5_015","hanzi":"保存","pinyin":"bǎocún","meaning_id":"menyimpan","part_of_speech":"verba"},
+    {"id":"hsk5_016","hanzi":"保险","pinyin":"bǎoxiǎn","meaning_id":"asuransi","part_of_speech":"nomina"},
+    {"id":"hsk5_017","hanzi":"报告","pinyin":"bàogào","meaning_id":"laporan","part_of_speech":"nomina; verba"},
+    {"id":"hsk5_018","hanzi":"悲观","pinyin":"bēiguān","meaning_id":"pesimis","part_of_speech":"adjektiva"},
+    {"id":"hsk5_019","hanzi":"背景","pinyin":"bèijǐng","meaning_id":"latar belakang","part_of_speech":"nomina"},
+    {"id":"hsk5_020","hanzi":"被子","pinyin":"bèizi","meaning_id":"selimut","part_of_speech":"nomina"}
+  ]
+}

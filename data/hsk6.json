@@ -1,0 +1,27 @@
+{
+  "level": 6,
+  "standard": "HSK 2.0",
+  "note": "STARTER 20/2500. Jalankan build_hsk.py untuk melengkapi.",
+  "vocabulary": [
+    {"id":"hsk6_001","hanzi":"昂贵","pinyin":"ángguì","meaning_id":"mahal","part_of_speech":"adjektiva"},
+    {"id":"hsk6_002","hanzi":"熬","pinyin":"áo","meaning_id":"merebus; bertahan","part_of_speech":"verba"},
+    {"id":"hsk6_003","hanzi":"霸道","pinyin":"bàdào","meaning_id":"sewenang-wenang","part_of_speech":"adjektiva"},
+    {"id":"hsk6_004","hanzi":"罢工","pinyin":"bàgōng","meaning_id":"mogok kerja","part_of_speech":"verba"},
+    {"id":"hsk6_005","hanzi":"拜访","pinyin":"bàifǎng","meaning_id":"mengunjungi","part_of_speech":"verba"},
+    {"id":"hsk6_006","hanzi":"颁布","pinyin":"bānbù","meaning_id":"mengumumkan (resmi)","part_of_speech":"verba"},
+    {"id":"hsk6_007","hanzi":"报酬","pinyin":"bàochóu","meaning_id":"imbalan","part_of_speech":"nomina"},
+    {"id":"hsk6_008","hanzi":"报答","pinyin":"bàodá","meaning_id":"membalas (kebaikan)","part_of_speech":"verba"},
+    {"id":"hsk6_009","hanzi":"报到","pinyin":"bàodào","meaning_id":"melapor","part_of_speech":"verba"},
+    {"id":"hsk6_010","hanzi":"报道","pinyin":"bàodào","meaning_id":"melaporkan (berita)","part_of_speech":"verba; nomina"},
+    {"id":"hsk6_011","hanzi":"报复","pinyin":"bàofù","meaning_id":"membalas (dendam)","part_of_speech":"verba"},
+    {"id":"hsk6_012","hanzi":"报刊","pinyin":"bàokān","meaning_id":"majalah; pers","part_of_speech":"nomina"},
+    {"id":"hsk6_013","hanzi":"抱怨","pinyin":"bàoyuàn","meaning_id":"mengeluh","part_of_speech":"verba"},
+    {"id":"hsk6_014","hanzi":"暴力","pinyin":"bàolì","meaning_id":"kekerasan","part_of_speech":"nomina"},
+    {"id":"hsk6_015","hanzi":"曝光","pinyin":"bàoguāng","meaning_id":"terekspos; terungkap","part_of_speech":"verba"},
+    {"id":"hsk6_016","hanzi":"爆发","pinyin":"bàofā","meaning_id":"meletus; meledak","part_of_speech":"verba"},
+    {"id":"hsk6_017","hanzi":"卑鄙","pinyin":"bēibǐ","meaning_id":"hina; keji","part_of_speech":"adjektiva"},
+    {"id":"hsk6_018","hanzi":"悲惨","pinyin":"bēicǎn","meaning_id":"tragis","part_of_speech":"adjektiva"},
+    {"id":"hsk6_019","hanzi":"北极","pinyin":"běijí","meaning_id":"Kutub Utara","part_of_speech":"nomina"},
+    {"id":"hsk6_020","hanzi":"备份","pinyin":"bèifèn","meaning_id":"cadangan; backup","part_of_speech":"nomina; verba"}
+  ]
+}
