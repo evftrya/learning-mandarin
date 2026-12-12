@@ -1,57 +1,2357 @@
 {
   "level": 3,
   "standard": "HSK 2.0",
-  "note": "STARTER 50/300. Jalankan build_hsk.py untuk melengkapi otomatis dari dataset publik.",
+  "note": "STARTER 50/300. Jalankan build_hsk.py untuk melengkapi otomatis dari dataset publik | build_hsk.py +250 entri",
   "vocabulary": [
-    {"id":"hsk3_001","hanzi":"阿姨","pinyin":"āyí","meaning_id":"bibi","part_of_speech":"nomina"},
-    {"id":"hsk3_002","hanzi":"矮","pinyin":"ǎi","meaning_id":"pendek (tinggi badan)","part_of_speech":"adjektiva"},
-    {"id":"hsk3_003","hanzi":"爱好","pinyin":"àihào","meaning_id":"hobi","part_of_speech":"nomina"},
-    {"id":"hsk3_004","hanzi":"安静","pinyin":"ānjìng","meaning_id":"tenang","part_of_speech":"adjektiva"},
-    {"id":"hsk3_005","hanzi":"把","pinyin":"bǎ","meaning_id":"preposisi objek","part_of_speech":"preposisi"},
-    {"id":"hsk3_006","hanzi":"搬","pinyin":"bān","meaning_id":"memindahkan","part_of_speech":"verba"},
-    {"id":"hsk3_007","hanzi":"班","pinyin":"bān","meaning_id":"kelas","part_of_speech":"nomina"},
-    {"id":"hsk3_008","hanzi":"办法","pinyin":"bànfǎ","meaning_id":"cara; solusi","part_of_speech":"nomina"},
-    {"id":"hsk3_009","hanzi":"办公室","pinyin":"bàngōngshì","meaning_id":"kantor","part_of_speech":"nomina"},
-    {"id":"hsk3_010","hanzi":"半","pinyin":"bàn","meaning_id":"setengah","part_of_speech":"numeralia"},
-    {"id":"hsk3_011","hanzi":"帮忙","pinyin":"bāngmáng","meaning_id":"membantu","part_of_speech":"verba"},
-    {"id":"hsk3_012","hanzi":"包","pinyin":"bāo","meaning_id":"tas","part_of_speech":"nomina"},
-    {"id":"hsk3_013","hanzi":"饱","pinyin":"bǎo","meaning_id":"kenyang","part_of_speech":"adjektiva"},
-    {"id":"hsk3_014","hanzi":"北方","pinyin":"běifāng","meaning_id":"utara","part_of_speech":"nomina"},
-    {"id":"hsk3_015","hanzi":"被","pinyin":"bèi","meaning_id":"oleh (kalimat pasif)","part_of_speech":"preposisi"},
-    {"id":"hsk3_016","hanzi":"鼻子","pinyin":"bízi","meaning_id":"hidung","part_of_speech":"nomina"},
-    {"id":"hsk3_017","hanzi":"比较","pinyin":"bǐjiào","meaning_id":"membandingkan; cukup","part_of_speech":"verba; adverbia"},
-    {"id":"hsk3_018","hanzi":"比赛","pinyin":"bǐsài","meaning_id":"pertandingan","part_of_speech":"nomina"},
-    {"id":"hsk3_019","hanzi":"笔记本","pinyin":"bǐjìběn","meaning_id":"buku catatan; laptop","part_of_speech":"nomina"},
-    {"id":"hsk3_020","hanzi":"必须","pinyin":"bìxū","meaning_id":"harus","part_of_speech":"adverbia"},
-    {"id":"hsk3_021","hanzi":"变化","pinyin":"biànhuà","meaning_id":"perubahan","part_of_speech":"nomina"},
-    {"id":"hsk3_022","hanzi":"表示","pinyin":"biǎoshì","meaning_id":"menyatakan","part_of_speech":"verba"},
-    {"id":"hsk3_023","hanzi":"表演","pinyin":"biǎoyǎn","meaning_id":"pertunjukan","part_of_speech":"verba; nomina"},
-    {"id":"hsk3_024","hanzi":"别人","pinyin":"biéren","meaning_id":"orang lain","part_of_speech":"pronomina"},
-    {"id":"hsk3_025","hanzi":"冰箱","pinyin":"bīngxiāng","meaning_id":"kulkas","part_of_speech":"nomina"},
-    {"id":"hsk3_026","hanzi":"菜单","pinyin":"càidān","meaning_id":"menu","part_of_speech":"nomina"},
-    {"id":"hsk3_027","hanzi":"参加","pinyin":"cānjiā","meaning_id":"ikut serta","part_of_speech":"verba"},
-    {"id":"hsk3_028","hanzi":"草","pinyin":"cǎo","meaning_id":"rumput","part_of_speech":"nomina"},
-    {"id":"hsk3_029","hanzi":"层","pinyin":"céng","meaning_id":"lapisan; lantai","part_of_speech":"penggolong"},
-    {"id":"hsk3_030","hanzi":"差","pinyin":"chà","meaning_id":"buruk; kurang","part_of_speech":"adjektiva"},
-    {"id":"hsk3_031","hanzi":"超市","pinyin":"chāoshì","meaning_id":"supermarket","part_of_speech":"nomina"},
-    {"id":"hsk3_032","hanzi":"衬衫","pinyin":"chènshān","meaning_id":"kemeja","part_of_speech":"nomina"},
-    {"id":"hsk3_033","hanzi":"成绩","pinyin":"chéngjì","meaning_id":"nilai; prestasi","part_of_speech":"nomina"},
-    {"id":"hsk3_034","hanzi":"城市","pinyin":"chéngshì","meaning_id":"kota","part_of_speech":"nomina"},
-    {"id":"hsk3_035","hanzi":"迟到","pinyin":"chídào","meaning_id":"terlambat","part_of_speech":"verba"},
-    {"id":"hsk3_036","hanzi":"出现","pinyin":"chūxiàn","meaning_id":"muncul","part_of_speech":"verba"},
-    {"id":"hsk3_037","hanzi":"除了","pinyin":"chúle","meaning_id":"kecuali; selain","part_of_speech":"preposisi"},
-    {"id":"hsk3_038","hanzi":"春","pinyin":"chūn","meaning_id":"musim semi","part_of_speech":"nomina"},
-    {"id":"hsk3_039","hanzi":"词典","pinyin":"cídiǎn","meaning_id":"kamus","part_of_speech":"nomina"},
-    {"id":"hsk3_040","hanzi":"聪明","pinyin":"cōngming","meaning_id":"pintar","part_of_speech":"adjektiva"},
-    {"id":"hsk3_041","hanzi":"打扫","pinyin":"dǎsǎo","meaning_id":"membersihkan","part_of_speech":"verba"},
-    {"id":"hsk3_042","hanzi":"打算","pinyin":"dǎsuàn","meaning_id":"berencana","part_of_speech":"verba"},
-    {"id":"hsk3_043","hanzi":"带","pinyin":"dài","meaning_id":"membawa","part_of_speech":"verba"},
-    {"id":"hsk3_044","hanzi":"担心","pinyin":"dānxīn","meaning_id":"khawatir","part_of_speech":"verba"},
-    {"id":"hsk3_045","hanzi":"蛋糕","pinyin":"dàngāo","meaning_id":"kue","part_of_speech":"nomina"},
-    {"id":"hsk3_046","hanzi":"当然","pinyin":"dāngrán","meaning_id":"tentu saja","part_of_speech":"adverbia"},
-    {"id":"hsk3_047","hanzi":"灯","pinyin":"dēng","meaning_id":"lampu","part_of_speech":"nomina"},
-    {"id":"hsk3_048","hanzi":"地方","pinyin":"dìfang","meaning_id":"tempat","part_of_speech":"nomina"},
-    {"id":"hsk3_049","hanzi":"地图","pinyin":"dìtú","meaning_id":"peta","part_of_speech":"nomina"},
-    {"id":"hsk3_050","hanzi":"电梯","pinyin":"diàntī","meaning_id":"lift","part_of_speech":"nomina"}
+    {
+      "id": "hsk3_001",
+      "hanzi": "阿姨",
+      "pinyin": "āyí",
+      "meaning_id": "bibi",
+      "part_of_speech": "nomina"
+    },
+    {
+      "id": "hsk3_002",
+      "hanzi": "矮",
+      "pinyin": "ǎi",
+      "meaning_id": "pendek (tinggi badan)",
+      "part_of_speech": "adjektiva"
+    },
+    {
+      "id": "hsk3_003",
+      "hanzi": "爱好",
+      "pinyin": "àihào",
+      "meaning_id": "hobi",
+      "part_of_speech": "nomina"
+    },
+    {
+      "id": "hsk3_004",
+      "hanzi": "安静",
+      "pinyin": "ānjìng",
+      "meaning_id": "tenang",
+      "part_of_speech": "adjektiva"
+    },
+    {
+      "id": "hsk3_005",
+      "hanzi": "把",
+      "pinyin": "bǎ",
+      "meaning_id": "preposisi objek",
+      "part_of_speech": "preposisi"
+    },
+    {
+      "id": "hsk3_006",
+      "hanzi": "搬",
+      "pinyin": "bān",
+      "meaning_id": "memindahkan",
+      "part_of_speech": "verba"
+    },
+    {
+      "id": "hsk3_007",
+      "hanzi": "班",
+      "pinyin": "bān",
+      "meaning_id": "kelas",
+      "part_of_speech": "nomina"
+    },
+    {
+      "id": "hsk3_008",
+      "hanzi": "办法",
+      "pinyin": "bànfǎ",
+      "meaning_id": "cara; solusi",
+      "part_of_speech": "nomina"
+    },
+    {
+      "id": "hsk3_009",
+      "hanzi": "办公室",
+      "pinyin": "bàngōngshì",
+      "meaning_id": "kantor",
+      "part_of_speech": "nomina"
+    },
+    {
+      "id": "hsk3_010",
+      "hanzi": "半",
+      "pinyin": "bàn",
+      "meaning_id": "setengah",
+      "part_of_speech": "numeralia"
+    },
+    {
+      "id": "hsk3_011",
+      "hanzi": "帮忙",
+      "pinyin": "bāngmáng",
+      "meaning_id": "membantu",
+      "part_of_speech": "verba"
+    },
+    {
+      "id": "hsk3_012",
+      "hanzi": "包",
+      "pinyin": "bāo",
+      "meaning_id": "tas",
+      "part_of_speech": "nomina"
+    },
+    {
+      "id": "hsk3_013",
+      "hanzi": "饱",
+      "pinyin": "bǎo",
+      "meaning_id": "kenyang",
+      "part_of_speech": "adjektiva"
+    },
+    {
+      "id": "hsk3_014",
+      "hanzi": "北方",
+      "pinyin": "běifāng",
+      "meaning_id": "utara",
+      "part_of_speech": "nomina"
+    },
+    {
+      "id": "hsk3_015",
+      "hanzi": "被",
+      "pinyin": "bèi",
+      "meaning_id": "oleh (kalimat pasif)",
+      "part_of_speech": "preposisi"
+    },
+    {
+      "id": "hsk3_016",
+      "hanzi": "鼻子",
+      "pinyin": "bízi",
+      "meaning_id": "hidung",
+      "part_of_speech": "nomina"
+    },
+    {
+      "id": "hsk3_017",
+      "hanzi": "比较",
+      "pinyin": "bǐjiào",
+      "meaning_id": "membandingkan; cukup",
+      "part_of_speech": "verba; adverbia"
+    },
+    {
+      "id": "hsk3_018",
+      "hanzi": "比赛",
+      "pinyin": "bǐsài",
+      "meaning_id": "pertandingan",
+      "part_of_speech": "nomina"
+    },
+    {
+      "id": "hsk3_019",
+      "hanzi": "笔记本",
+      "pinyin": "bǐjìběn",
+      "meaning_id": "buku catatan; laptop",
+      "part_of_speech": "nomina"
+    },
+    {
+      "id": "hsk3_020",
+      "hanzi": "必须",
+      "pinyin": "bìxū",
+      "meaning_id": "harus",
+      "part_of_speech": "adverbia"
+    },
+    {
+      "id": "hsk3_021",
+      "hanzi": "变化",
+      "pinyin": "biànhuà",
+      "meaning_id": "perubahan",
+      "part_of_speech": "nomina"
+    },
+    {
+      "id": "hsk3_022",
+      "hanzi": "表示",
+      "pinyin": "biǎoshì",
+      "meaning_id": "menyatakan",
+      "part_of_speech": "verba"
+    },
+    {
+      "id": "hsk3_023",
+      "hanzi": "表演",
+      "pinyin": "biǎoyǎn",
+      "meaning_id": "pertunjukan",
+      "part_of_speech": "verba; nomina"
+    },
+    {
+      "id": "hsk3_024",
+      "hanzi": "别人",
+      "pinyin": "biéren",
+      "meaning_id": "orang lain",
+      "part_of_speech": "pronomina"
+    },
+    {
+      "id": "hsk3_025",
+      "hanzi": "冰箱",
+      "pinyin": "bīngxiāng",
+      "meaning_id": "kulkas",
+      "part_of_speech": "nomina"
+    },
+    {
+      "id": "hsk3_026",
+      "hanzi": "菜单",
+      "pinyin": "càidān",
+      "meaning_id": "menu",
+      "part_of_speech": "nomina"
+    },
+    {
+      "id": "hsk3_027",
+      "hanzi": "参加",
+      "pinyin": "cānjiā",
+      "meaning_id": "ikut serta",
+      "part_of_speech": "verba"
+    },
+    {
+      "id": "hsk3_028",
+      "hanzi": "草",
+      "pinyin": "cǎo",
+      "meaning_id": "rumput",
+      "part_of_speech": "nomina"
+    },
+    {
+      "id": "hsk3_029",
+      "hanzi": "层",
+      "pinyin": "céng",
+      "meaning_id": "lapisan; lantai",
+      "part_of_speech": "penggolong"
+    },
+    {
+      "id": "hsk3_030",
+      "hanzi": "差",
+      "pinyin": "chà",
+      "meaning_id": "buruk; kurang",
+      "part_of_speech": "adjektiva"
+    },
+    {
+      "id": "hsk3_031",
+      "hanzi": "超市",
+      "pinyin": "chāoshì",
+      "meaning_id": "supermarket",
+      "part_of_speech": "nomina"
+    },
+    {
+      "id": "hsk3_032",
+      "hanzi": "衬衫",
+      "pinyin": "chènshān",
+      "meaning_id": "kemeja",
+      "part_of_speech": "nomina"
+    },
+    {
+      "id": "hsk3_033",
+      "hanzi": "成绩",
+      "pinyin": "chéngjì",
+      "meaning_id": "nilai; prestasi",
+      "part_of_speech": "nomina"
+    },
+    {
+      "id": "hsk3_034",
+      "hanzi": "城市",
+      "pinyin": "chéngshì",
+      "meaning_id": "kota",
+      "part_of_speech": "nomina"
+    },
+    {
+      "id": "hsk3_035",
+      "hanzi": "迟到",
+      "pinyin": "chídào",
+      "meaning_id": "terlambat",
+      "part_of_speech": "verba"
+    },
+    {
+      "id": "hsk3_036",
+      "hanzi": "出现",
+      "pinyin": "chūxiàn",
+      "meaning_id": "muncul",
+      "part_of_speech": "verba"
+    },
+    {
+      "id": "hsk3_037",
+      "hanzi": "除了",
+      "pinyin": "chúle",
+      "meaning_id": "kecuali; selain",
+      "part_of_speech": "preposisi"
+    },
+    {
+      "id": "hsk3_038",
+      "hanzi": "春",
+      "pinyin": "chūn",
+      "meaning_id": "musim semi",
+      "part_of_speech": "nomina"
+    },
+    {
+      "id": "hsk3_039",
+      "hanzi": "词典",
+      "pinyin": "cídiǎn",
+      "meaning_id": "kamus",
+      "part_of_speech": "nomina"
+    },
+    {
+      "id": "hsk3_040",
+      "hanzi": "聪明",
+      "pinyin": "cōngming",
+      "meaning_id": "pintar",
+      "part_of_speech": "adjektiva"
+    },
+    {
+      "id": "hsk3_041",
+      "hanzi": "打扫",
+      "pinyin": "dǎsǎo",
+      "meaning_id": "membersihkan",
+      "part_of_speech": "verba"
+    },
+    {
+      "id": "hsk3_042",
+      "hanzi": "打算",
+      "pinyin": "dǎsuàn",
+      "meaning_id": "berencana",
+      "part_of_speech": "verba"
+    },
+    {
+      "id": "hsk3_043",
+      "hanzi": "带",
+      "pinyin": "dài",
+      "meaning_id": "membawa",
+      "part_of_speech": "verba"
+    },
+    {
+      "id": "hsk3_044",
+      "hanzi": "担心",
+      "pinyin": "dānxīn",
+      "meaning_id": "khawatir",
+      "part_of_speech": "verba"
+    },
+    {
+      "id": "hsk3_045",
+      "hanzi": "蛋糕",
+      "pinyin": "dàngāo",
+      "meaning_id": "kue",
+      "part_of_speech": "nomina"
+    },
+    {
+      "id": "hsk3_046",
+      "hanzi": "当然",
+      "pinyin": "dāngrán",
+      "meaning_id": "tentu saja",
+      "part_of_speech": "adverbia"
+    },
+    {
+      "id": "hsk3_047",
+      "hanzi": "灯",
+      "pinyin": "dēng",
+      "meaning_id": "lampu",
+      "part_of_speech": "nomina"
+    },
+    {
+      "id": "hsk3_048",
+      "hanzi": "地方",
+      "pinyin": "dìfang",
+      "meaning_id": "tempat",
+      "part_of_speech": "nomina"
+    },
+    {
+      "id": "hsk3_049",
+      "hanzi": "地图",
+      "pinyin": "dìtú",
+      "meaning_id": "peta",
+      "part_of_speech": "nomina"
+    },
+    {
+      "id": "hsk3_050",
+      "hanzi": "电梯",
+      "pinyin": "diàntī",
+      "meaning_id": "lift",
+      "part_of_speech": "nomina"
+    },
+    {
+      "id": "hsk3_051",
+      "hanzi": "啊",
+      "pinyin": "a",
+      "meaning_id": "kalimat",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_052",
+      "hanzi": "宾馆",
+      "pinyin": "bīn guǎn",
+      "meaning_id": "EN: guesthouse",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_053",
+      "hanzi": "才",
+      "pinyin": "cái",
+      "meaning_id": "sekarang",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_054",
+      "hanzi": "厨房",
+      "pinyin": "chú fáng",
+      "meaning_id": "dapur",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_055",
+      "hanzi": "词语",
+      "pinyin": "cí yǔ",
+      "meaning_id": "kata, pendek",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_056",
+      "hanzi": "地",
+      "pinyin": "de",
+      "meaning_id": "itu",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_057",
+      "hanzi": "低",
+      "pinyin": "dī",
+      "meaning_id": "kepala",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_058",
+      "hanzi": "地铁",
+      "pinyin": "dì tiě",
+      "meaning_id": "EN: subway",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_059",
+      "hanzi": "电子",
+      "pinyin": "diàn zǐ",
+      "meaning_id": "EN: electronic",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_060",
+      "hanzi": "冬",
+      "pinyin": "dōng",
+      "meaning_id": "EN: sound of beating a drum",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_061",
+      "hanzi": "东",
+      "pinyin": "dōng",
+      "meaning_id": "EN: east",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_062",
+      "hanzi": "动物",
+      "pinyin": "dòng wù",
+      "meaning_id": "hewan",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_063",
+      "hanzi": "短",
+      "pinyin": "duǎn",
+      "meaning_id": "pendek",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_064",
+      "hanzi": "段",
+      "pinyin": "duàn",
+      "meaning_id": "waktu",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_065",
+      "hanzi": "锻炼",
+      "pinyin": "duàn liàn",
+      "meaning_id": "bekerja",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_066",
+      "hanzi": "多么",
+      "pinyin": "duō me",
+      "meaning_id": "bagaimana",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_067",
+      "hanzi": "饿",
+      "pinyin": "è",
+      "meaning_id": "lapar",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_068",
+      "hanzi": "而且",
+      "pinyin": "ér qiě",
+      "meaning_id": "EN: (not only ...) but also",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_069",
+      "hanzi": "耳朵",
+      "pinyin": "ěr duo",
+      "meaning_id": "telinga",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_070",
+      "hanzi": "发烧",
+      "pinyin": "fā shāo",
+      "meaning_id": "penyakit",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_071",
+      "hanzi": "发现",
+      "pinyin": "fā xiàn",
+      "meaning_id": "menemukan",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_072",
+      "hanzi": "方便",
+      "pinyin": "fāng biàn",
+      "meaning_id": "membantu",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_073",
+      "hanzi": "放",
+      "pinyin": "fàng",
+      "meaning_id": "bebas",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_074",
+      "hanzi": "放心",
+      "pinyin": "fàng xīn",
+      "meaning_id": "merasa",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_075",
+      "hanzi": "分",
+      "pinyin": "fēn",
+      "meaning_id": "baik, buruk",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_076",
+      "hanzi": "附近",
+      "pinyin": "fù jìn",
+      "meaning_id": "EN: (in the) vicinity",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_077",
+      "hanzi": "复习",
+      "pinyin": "fù xí",
+      "meaning_id": "EN: variant of 復習|复习",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_078",
+      "hanzi": "干净",
+      "pinyin": "gān jìng",
+      "meaning_id": "membersihkan",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_079",
+      "hanzi": "敢",
+      "pinyin": "gǎn",
+      "meaning_id": "sopan, saya",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_080",
+      "hanzi": "感冒",
+      "pinyin": "gǎn mào",
+      "meaning_id": "menangkap, dingin",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_081",
+      "hanzi": "刚才",
+      "pinyin": "gāng cái",
+      "meaning_id": "EN: (just) a moment ago",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_082",
+      "hanzi": "根据",
+      "pinyin": "gēn jù",
+      "meaning_id": "EN: according to",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_083",
+      "hanzi": "跟",
+      "pinyin": "gēn",
+      "meaning_id": "menikah, wanita",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_084",
+      "hanzi": "更",
+      "pinyin": "gèng",
+      "meaning_id": "EN: more",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_085",
+      "hanzi": "公园",
+      "pinyin": "gōng yuán",
+      "meaning_id": "EN: public park",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_086",
+      "hanzi": "故事",
+      "pinyin": "gù shi",
+      "meaning_id": "cerita",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_087",
+      "hanzi": "刮",
+      "pinyin": "guā",
+      "meaning_id": "angin",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_088",
+      "hanzi": "关",
+      "pinyin": "guān",
+      "meaning_id": "gunung",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_089",
+      "hanzi": "关系",
+      "pinyin": "guān xì",
+      "meaning_id": "EN: variant of 關係|关系[guān xì]",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_090",
+      "hanzi": "关心",
+      "pinyin": "guān xīn",
+      "meaning_id": "EN: to care for sth",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_091",
+      "hanzi": "关于",
+      "pinyin": "guān yú",
+      "meaning_id": "EN: pertaining to",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_092",
+      "hanzi": "国家",
+      "pinyin": "guó jiā",
+      "meaning_id": "negara",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_093",
+      "hanzi": "果汁",
+      "pinyin": "guǒ zhī",
+      "meaning_id": "buah",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_094",
+      "hanzi": "过去",
+      "pinyin": "guò qu",
+      "meaning_id": "masa lalu",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_095",
+      "hanzi": "还是",
+      "pinyin": "hái shi",
+      "meaning_id": "EN: or",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_096",
+      "hanzi": "害怕",
+      "pinyin": "hài pà",
+      "meaning_id": "takut",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_097",
+      "hanzi": "河",
+      "pinyin": "hé",
+      "meaning_id": "sungai",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_098",
+      "hanzi": "黑板",
+      "pinyin": "hēi bǎn",
+      "meaning_id": "EN: blackboard",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_099",
+      "hanzi": "护照",
+      "pinyin": "hù zhào",
+      "meaning_id": "EN: passport",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_100",
+      "hanzi": "花",
+      "pinyin": "huā",
+      "meaning_id": "bunga",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_101",
+      "hanzi": "花园",
+      "pinyin": "huā yuán",
+      "meaning_id": "taman",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_102",
+      "hanzi": "画",
+      "pinyin": "huà",
+      "meaning_id": "gambar",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_103",
+      "hanzi": "坏",
+      "pinyin": "huài",
+      "meaning_id": "buruk",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_104",
+      "hanzi": "环境",
+      "pinyin": "huán jìng",
+      "meaning_id": "EN: environment",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_105",
+      "hanzi": "换",
+      "pinyin": "huàn",
+      "meaning_id": "berubah",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_106",
+      "hanzi": "黄",
+      "pinyin": "huáng",
+      "meaning_id": "kuning",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_107",
+      "hanzi": "会议",
+      "pinyin": "huì yì",
+      "meaning_id": "EN: meeting",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_108",
+      "hanzi": "或者",
+      "pinyin": "huò zhě",
+      "meaning_id": "EN: or",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_109",
+      "hanzi": "机会",
+      "pinyin": "jī huì",
+      "meaning_id": "EN: opportunity",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_110",
+      "hanzi": "几乎",
+      "pinyin": "jī hū",
+      "meaning_id": "EN: almost",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_111",
+      "hanzi": "极",
+      "pinyin": "jí",
+      "meaning_id": "EN: extremely",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_112",
+      "hanzi": "记得",
+      "pinyin": "jì de",
+      "meaning_id": "ingat",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_113",
+      "hanzi": "季节",
+      "pinyin": "jì jié",
+      "meaning_id": "waktu",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_114",
+      "hanzi": "检查",
+      "pinyin": "jiǎn chá",
+      "meaning_id": "EN: inspection",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_115",
+      "hanzi": "简单",
+      "pinyin": "jiǎn dān",
+      "meaning_id": "sederhana",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_116",
+      "hanzi": "见面",
+      "pinyin": "jiàn miàn",
+      "meaning_id": "bertemu",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_117",
+      "hanzi": "健康",
+      "pinyin": "jiàn kāng",
+      "meaning_id": "kesehatan",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_118",
+      "hanzi": "讲",
+      "pinyin": "jiǎng",
+      "meaning_id": "berbicara",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_119",
+      "hanzi": "教",
+      "pinyin": "jiāo",
+      "meaning_id": "mengajar",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_120",
+      "hanzi": "脚",
+      "pinyin": "jiǎo",
+      "meaning_id": "kaki",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_121",
+      "hanzi": "角",
+      "pinyin": "jiǎo",
+      "meaning_id": "uang",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_122",
+      "hanzi": "接",
+      "pinyin": "jiē",
+      "meaning_id": "menerima",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_123",
+      "hanzi": "街道",
+      "pinyin": "jiē dào",
+      "meaning_id": "jalan",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_124",
+      "hanzi": "节目",
+      "pinyin": "jié mù",
+      "meaning_id": "EN: program",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_125",
+      "hanzi": "节日",
+      "pinyin": "jié rì",
+      "meaning_id": "EN: holiday",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_126",
+      "hanzi": "结婚",
+      "pinyin": "jié hūn",
+      "meaning_id": "menikah",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_127",
+      "hanzi": "结束",
+      "pinyin": "jié shù",
+      "meaning_id": "menyelesaikan",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_128",
+      "hanzi": "解决",
+      "pinyin": "jiě jué",
+      "meaning_id": "EN: to settle (a dispute)",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_129",
+      "hanzi": "借",
+      "pinyin": "jiè",
+      "meaning_id": "mengambil",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_130",
+      "hanzi": "经常",
+      "pinyin": "jīng cháng",
+      "meaning_id": "hari, hari",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_131",
+      "hanzi": "经过",
+      "pinyin": "jīng guò",
+      "meaning_id": "EN: to pass",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_132",
+      "hanzi": "经理",
+      "pinyin": "jīng lǐ",
+      "meaning_id": "EN: manager",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_133",
+      "hanzi": "久",
+      "pinyin": "jiǔ",
+      "meaning_id": "panjang, waktu",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_134",
+      "hanzi": "旧",
+      "pinyin": "jiù",
+      "meaning_id": "tua",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_135",
+      "hanzi": "举行",
+      "pinyin": "jǔ xíng",
+      "meaning_id": "memegang",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_136",
+      "hanzi": "句子",
+      "pinyin": "jù zi",
+      "meaning_id": "kalimat",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_137",
+      "hanzi": "决定",
+      "pinyin": "jué dìng",
+      "meaning_id": "memutuskan, melakukan",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_138",
+      "hanzi": "渴",
+      "pinyin": "kě",
+      "meaning_id": "haus",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_139",
+      "hanzi": "可爱",
+      "pinyin": "kě ài",
+      "meaning_id": "EN: adorable",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_140",
+      "hanzi": "刻",
+      "pinyin": "kè",
+      "meaning_id": "jam",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_141",
+      "hanzi": "客人",
+      "pinyin": "kè rén",
+      "meaning_id": "EN: visitor",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_142",
+      "hanzi": "空调",
+      "pinyin": "kōng tiáo",
+      "meaning_id": "EN: air conditioning",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_143",
+      "hanzi": "口",
+      "pinyin": "kǒu",
+      "meaning_id": "mulut",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_144",
+      "hanzi": "哭",
+      "pinyin": "kū",
+      "meaning_id": "menangis",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_145",
+      "hanzi": "裤子",
+      "pinyin": "kù zi",
+      "meaning_id": "EN: trousers",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_146",
+      "hanzi": "筷子",
+      "pinyin": "kuài zi",
+      "meaning_id": "EN: chopsticks",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_147",
+      "hanzi": "蓝",
+      "pinyin": "lán",
+      "meaning_id": "biru",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_148",
+      "hanzi": "老",
+      "pinyin": "lǎo",
+      "meaning_id": "orang, keluarga",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_149",
+      "hanzi": "离开",
+      "pinyin": "lí kāi",
+      "meaning_id": "pergi",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_150",
+      "hanzi": "礼物",
+      "pinyin": "lǐ wù",
+      "meaning_id": "EN: gift",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_151",
+      "hanzi": "历史",
+      "pinyin": "lì shǐ",
+      "meaning_id": "EN: history",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_152",
+      "hanzi": "脸",
+      "pinyin": "liǎn",
+      "meaning_id": "wajah",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_153",
+      "hanzi": "练习",
+      "pinyin": "liàn xí",
+      "meaning_id": "EN: exercise",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_154",
+      "hanzi": "辆",
+      "pinyin": "liàng",
+      "meaning_id": "EN: classifier for vehicles",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_155",
+      "hanzi": "了解",
+      "pinyin": "liǎo jiě",
+      "meaning_id": "mengerti",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_156",
+      "hanzi": "邻居",
+      "pinyin": "lín jū",
+      "meaning_id": "tetangga",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_157",
+      "hanzi": "楼",
+      "pinyin": "lóu",
+      "meaning_id": "rumah, cerita",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_158",
+      "hanzi": "绿",
+      "pinyin": "lǜ",
+      "meaning_id": "hijau",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_159",
+      "hanzi": "马",
+      "pinyin": "mǎ",
+      "meaning_id": "kuda",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_160",
+      "hanzi": "马上",
+      "pinyin": "mǎ shàng",
+      "meaning_id": "EN: at once",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_161",
+      "hanzi": "满意",
+      "pinyin": "mǎn yì",
+      "meaning_id": "EN: satisfied",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_162",
+      "hanzi": "帽子",
+      "pinyin": "mào zi",
+      "meaning_id": "buruk",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_163",
+      "hanzi": "米",
+      "pinyin": "mǐ",
+      "meaning_id": "nasi",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_164",
+      "hanzi": "面包",
+      "pinyin": "miàn bāo",
+      "meaning_id": "roti",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_165",
+      "hanzi": "面条",
+      "pinyin": "miàn tiáo",
+      "meaning_id": "EN: noodles",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_166",
+      "hanzi": "明白",
+      "pinyin": "míng bai",
+      "meaning_id": "mengerti",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_167",
+      "hanzi": "拿",
+      "pinyin": "ná",
+      "meaning_id": "memegang",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_168",
+      "hanzi": "奶奶",
+      "pinyin": "nǎi nai",
+      "meaning_id": "nenek",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_169",
+      "hanzi": "南",
+      "pinyin": "nán",
+      "meaning_id": "EN: south",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_170",
+      "hanzi": "难",
+      "pinyin": "nán",
+      "meaning_id": "sulit",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_171",
+      "hanzi": "难过",
+      "pinyin": "nán guò",
+      "meaning_id": "merasa, sedih",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_172",
+      "hanzi": "年级",
+      "pinyin": "nián jí",
+      "meaning_id": "EN: grade",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_173",
+      "hanzi": "年轻",
+      "pinyin": "nián qīng",
+      "meaning_id": "muda",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_174",
+      "hanzi": "鸟",
+      "pinyin": "niǎo",
+      "meaning_id": "burung",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_175",
+      "hanzi": "努力",
+      "pinyin": "nǔ lì",
+      "meaning_id": "mencoba, keras",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_176",
+      "hanzi": "爬山",
+      "pinyin": "pá shān",
+      "meaning_id": "gunung",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_177",
+      "hanzi": "盘子",
+      "pinyin": "pán zi",
+      "meaning_id": "hidangan",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_178",
+      "hanzi": "胖",
+      "pinyin": "pàng",
+      "meaning_id": "EN: fat",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_179",
+      "hanzi": "啤酒",
+      "pinyin": "pí jiǔ",
+      "meaning_id": "EN: beer",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_180",
+      "hanzi": "葡萄",
+      "pinyin": "pú tao",
+      "meaning_id": "anggur",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_181",
+      "hanzi": "普通话",
+      "pinyin": "pǔ tōng huà",
+      "meaning_id": "umum, bahasa",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_182",
+      "hanzi": "骑",
+      "pinyin": "qí",
+      "meaning_id": "mengendarai, hewan",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_183",
+      "hanzi": "其实",
+      "pinyin": "qí shí",
+      "meaning_id": "EN: actually",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_184",
+      "hanzi": "其他",
+      "pinyin": "qí tā",
+      "meaning_id": "lain",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_185",
+      "hanzi": "奇怪",
+      "pinyin": "qí guài",
+      "meaning_id": "EN: strange",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_186",
+      "hanzi": "铅笔",
+      "pinyin": "qiān bǐ",
+      "meaning_id": "pensil",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_187",
+      "hanzi": "清楚",
+      "pinyin": "qīng chu",
+      "meaning_id": "mengerti",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_188",
+      "hanzi": "秋",
+      "pinyin": "qiū",
+      "meaning_id": "EN: a swing",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_189",
+      "hanzi": "裙子",
+      "pinyin": "qún zi",
+      "meaning_id": "EN: skirt",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_190",
+      "hanzi": "然后",
+      "pinyin": "rán hòu",
+      "meaning_id": "itu",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_191",
+      "hanzi": "热情",
+      "pinyin": "rè qíng",
+      "meaning_id": "EN: cordial",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_192",
+      "hanzi": "认为",
+      "pinyin": "rèn wéi",
+      "meaning_id": "berpikir",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_193",
+      "hanzi": "认真",
+      "pinyin": "rèn zhēn",
+      "meaning_id": "serius",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_194",
+      "hanzi": "容易",
+      "pinyin": "róng yì",
+      "meaning_id": "mudah",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_195",
+      "hanzi": "如果",
+      "pinyin": "rú guǒ",
+      "meaning_id": "itu",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_196",
+      "hanzi": "伞",
+      "pinyin": "sǎn",
+      "meaning_id": "EN: umbrella",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_197",
+      "hanzi": "上网",
+      "pinyin": "shàng wǎng",
+      "meaning_id": "permainan",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_198",
+      "hanzi": "生气",
+      "pinyin": "shēng qì",
+      "meaning_id": "marah",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_199",
+      "hanzi": "声音",
+      "pinyin": "shēng yīn",
+      "meaning_id": "EN: voice",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_200",
+      "hanzi": "使",
+      "pinyin": "shǐ",
+      "meaning_id": "membuat",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_201",
+      "hanzi": "世界",
+      "pinyin": "shì jiè",
+      "meaning_id": "dunia",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_202",
+      "hanzi": "瘦",
+      "pinyin": "shòu",
+      "meaning_id": "kehilangan",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_203",
+      "hanzi": "舒服",
+      "pinyin": "shū fu",
+      "meaning_id": "EN: comfortable",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_204",
+      "hanzi": "叔叔",
+      "pinyin": "shū shu",
+      "meaning_id": "saudara laki-laki",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_205",
+      "hanzi": "树",
+      "pinyin": "shù",
+      "meaning_id": "pohon",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_206",
+      "hanzi": "数学",
+      "pinyin": "shù xué",
+      "meaning_id": "EN: mathematics",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_207",
+      "hanzi": "刷",
+      "pinyin": "shuā",
+      "meaning_id": "kelas",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_208",
+      "hanzi": "双",
+      "pinyin": "shuāng",
+      "meaning_id": "dua",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_209",
+      "hanzi": "水平",
+      "pinyin": "shuǐ píng",
+      "meaning_id": "EN: level (of achievement etc)",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_210",
+      "hanzi": "司机",
+      "pinyin": "sī jī",
+      "meaning_id": "EN: chauffeur",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_211",
+      "hanzi": "虽然",
+      "pinyin": "suī rán",
+      "meaning_id": "EN: although",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_212",
+      "hanzi": "太阳",
+      "pinyin": "tài yáng",
+      "meaning_id": "matahari",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_213",
+      "hanzi": "糖",
+      "pinyin": "táng",
+      "meaning_id": "gula",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_214",
+      "hanzi": "特别",
+      "pinyin": "tè bié",
+      "meaning_id": "istimewa",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_215",
+      "hanzi": "疼",
+      "pinyin": "téng",
+      "meaning_id": "itu",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_216",
+      "hanzi": "提高",
+      "pinyin": "tí gāo",
+      "meaning_id": "EN: to raise",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_217",
+      "hanzi": "体育",
+      "pinyin": "tǐ yù",
+      "meaning_id": "EN: sports",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_218",
+      "hanzi": "甜",
+      "pinyin": "tián",
+      "meaning_id": "EN: sweet",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_219",
+      "hanzi": "条",
+      "pinyin": "tiáo",
+      "meaning_id": "panjang",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_220",
+      "hanzi": "同事",
+      "pinyin": "tóng shì",
+      "meaning_id": "EN: colleague",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_221",
+      "hanzi": "同意",
+      "pinyin": "tóng yì",
+      "meaning_id": "setuju",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_222",
+      "hanzi": "头发",
+      "pinyin": "tóu fa",
+      "meaning_id": "rambut, kepala",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_223",
+      "hanzi": "突然",
+      "pinyin": "tū rán",
+      "meaning_id": "EN: sudden",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_224",
+      "hanzi": "图书馆",
+      "pinyin": "tú shū guǎn",
+      "meaning_id": "EN: library",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_225",
+      "hanzi": "腿",
+      "pinyin": "tuǐ",
+      "meaning_id": "kaki",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_226",
+      "hanzi": "完成",
+      "pinyin": "wán chéng",
+      "meaning_id": "EN: to complete",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_227",
+      "hanzi": "碗",
+      "pinyin": "wǎn",
+      "meaning_id": "EN: bowl",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_228",
+      "hanzi": "万",
+      "pinyin": "wàn",
+      "meaning_id": "sepuluh, seribu",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_229",
+      "hanzi": "忘记",
+      "pinyin": "wàng jì",
+      "meaning_id": "lupa",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_230",
+      "hanzi": "为了",
+      "pinyin": "wèi le",
+      "meaning_id": "EN: in order to",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_231",
+      "hanzi": "为什么",
+      "pinyin": "wèi shén me",
+      "meaning_id": "mengapa",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_232",
+      "hanzi": "位",
+      "pinyin": "wèi",
+      "meaning_id": "menempatkan",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_233",
+      "hanzi": "文化",
+      "pinyin": "wén huà",
+      "meaning_id": "EN: culture",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_234",
+      "hanzi": "西",
+      "pinyin": "xī",
+      "meaning_id": "EN: west",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_235",
+      "hanzi": "习惯",
+      "pinyin": "xí guàn",
+      "meaning_id": "EN: habit",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_236",
+      "hanzi": "洗手间",
+      "pinyin": "xǐ shǒu jiān",
+      "meaning_id": "toilet",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_237",
+      "hanzi": "洗澡",
+      "pinyin": "xǐ zǎo",
+      "meaning_id": "mengambil",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_238",
+      "hanzi": "夏",
+      "pinyin": "xià",
+      "meaning_id": "EN: summer",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_239",
+      "hanzi": "先",
+      "pinyin": "xiān",
+      "meaning_id": "awal",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_240",
+      "hanzi": "香蕉",
+      "pinyin": "xiāng jiāo",
+      "meaning_id": "pisang",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_241",
+      "hanzi": "相同",
+      "pinyin": "xiāng tóng",
+      "meaning_id": "sama",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_242",
+      "hanzi": "相信",
+      "pinyin": "xiāng xìn",
+      "meaning_id": "itu, benar",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_243",
+      "hanzi": "像",
+      "pinyin": "xiàng",
+      "meaning_id": "suka",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_244",
+      "hanzi": "小心",
+      "pinyin": "xiǎo xīn",
+      "meaning_id": "hati-hati",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_245",
+      "hanzi": "校长",
+      "pinyin": "xiào zhǎng",
+      "meaning_id": "EN: (college",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_246",
+      "hanzi": "鞋",
+      "pinyin": "xié",
+      "meaning_id": "EN: shoe",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_247",
+      "hanzi": "新闻",
+      "pinyin": "xīn wén",
+      "meaning_id": "berita",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_248",
+      "hanzi": "新鲜",
+      "pinyin": "xīn xiān",
+      "meaning_id": "segar",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_249",
+      "hanzi": "信",
+      "pinyin": "xìn",
+      "meaning_id": "surat",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_250",
+      "hanzi": "行李箱",
+      "pinyin": "xíng li xiāng",
+      "meaning_id": "EN: suitcase",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_251",
+      "hanzi": "兴趣",
+      "pinyin": "xìng qù",
+      "meaning_id": "tahu",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_252",
+      "hanzi": "熊猫",
+      "pinyin": "xióng māo",
+      "meaning_id": "EN: panda",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_253",
+      "hanzi": "需要",
+      "pinyin": "xū yào",
+      "meaning_id": "butuh",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_254",
+      "hanzi": "选择",
+      "pinyin": "xuǎn zé",
+      "meaning_id": "memetik",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_255",
+      "hanzi": "眼镜",
+      "pinyin": "yǎn jìng",
+      "meaning_id": "EN: spectacles",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_256",
+      "hanzi": "要求",
+      "pinyin": "yāo qiú",
+      "meaning_id": "bertanya",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_257",
+      "hanzi": "爷爷",
+      "pinyin": "yé ye",
+      "meaning_id": "ayah",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_258",
+      "hanzi": "一定",
+      "pinyin": "yī dìng",
+      "meaning_id": "pasti",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_259",
+      "hanzi": "一共",
+      "pinyin": "yī gòng",
+      "meaning_id": "EN: altogether",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_260",
+      "hanzi": "一会儿",
+      "pinyin": "yī huì r",
+      "meaning_id": "EN: a while",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_261",
+      "hanzi": "一样",
+      "pinyin": "yī yàng",
+      "meaning_id": "sama",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_262",
+      "hanzi": "以后",
+      "pinyin": "yǐ hòu",
+      "meaning_id": "masa depan",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_263",
+      "hanzi": "以前",
+      "pinyin": "yǐ qián",
+      "meaning_id": "EN: before",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_264",
+      "hanzi": "以为",
+      "pinyin": "yǐ wéi",
+      "meaning_id": "berpikir",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_265",
+      "hanzi": "一般",
+      "pinyin": "yī bān",
+      "meaning_id": "sama",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_266",
+      "hanzi": "一边",
+      "pinyin": "yī biān",
+      "meaning_id": "satu",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_267",
+      "hanzi": "一直",
+      "pinyin": "yī zhí",
+      "meaning_id": "semua",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_268",
+      "hanzi": "音乐",
+      "pinyin": "yīn yuè",
+      "meaning_id": "musik",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_269",
+      "hanzi": "银行",
+      "pinyin": "yín háng",
+      "meaning_id": "EN: bank",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_270",
+      "hanzi": "应该",
+      "pinyin": "yīng gāi",
+      "meaning_id": "EN: ought to",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_271",
+      "hanzi": "影响",
+      "pinyin": "yǐng xiǎng",
+      "meaning_id": "efek",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_272",
+      "hanzi": "用",
+      "pinyin": "yòng",
+      "meaning_id": "menggunakan",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_273",
+      "hanzi": "游戏",
+      "pinyin": "yóu xì",
+      "meaning_id": "permainan",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_274",
+      "hanzi": "有名",
+      "pinyin": "yǒu míng",
+      "meaning_id": "terkenal",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_275",
+      "hanzi": "又",
+      "pinyin": "yòu",
+      "meaning_id": "keduanya",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_276",
+      "hanzi": "遇到",
+      "pinyin": "yù dào",
+      "meaning_id": "bertemu",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_277",
+      "hanzi": "愿意",
+      "pinyin": "yuàn yì",
+      "meaning_id": "ingin",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_278",
+      "hanzi": "越",
+      "pinyin": "yuè",
+      "meaning_id": "EN: to exceed",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_279",
+      "hanzi": "月亮",
+      "pinyin": "yuè liang",
+      "meaning_id": "bulan",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_280",
+      "hanzi": "云",
+      "pinyin": "yún",
+      "meaning_id": "awan",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_281",
+      "hanzi": "站",
+      "pinyin": "zhàn",
+      "meaning_id": "berdiri",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_282",
+      "hanzi": "着急",
+      "pinyin": "zháo jí",
+      "meaning_id": "merasa",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_283",
+      "hanzi": "照顾",
+      "pinyin": "zhào gu",
+      "meaning_id": "mengambil",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_284",
+      "hanzi": "照片",
+      "pinyin": "zhào piàn",
+      "meaning_id": "gambar",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_285",
+      "hanzi": "照相机",
+      "pinyin": "zhào xiàng jī",
+      "meaning_id": "EN: camera",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_286",
+      "hanzi": "只",
+      "pinyin": "zhī",
+      "meaning_id": "pasti",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_287",
+      "hanzi": "终于",
+      "pinyin": "zhōng yú",
+      "meaning_id": "terakhir",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_288",
+      "hanzi": "中间",
+      "pinyin": "zhōng jiān",
+      "meaning_id": "EN: between",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_289",
+      "hanzi": "种",
+      "pinyin": "zhǒng",
+      "meaning_id": "baik hati",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_290",
+      "hanzi": "重要",
+      "pinyin": "zhòng yào",
+      "meaning_id": "penting",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_291",
+      "hanzi": "周末",
+      "pinyin": "zhōu mò",
+      "meaning_id": "EN: weekend",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_292",
+      "hanzi": "主要",
+      "pinyin": "zhǔ yào",
+      "meaning_id": "EN: main",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_293",
+      "hanzi": "祝",
+      "pinyin": "zhù",
+      "meaning_id": "baik",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_294",
+      "hanzi": "注意",
+      "pinyin": "zhù yì",
+      "meaning_id": "mengambil",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_295",
+      "hanzi": "字典",
+      "pinyin": "zì diǎn",
+      "meaning_id": "EN: dictionary",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_296",
+      "hanzi": "自己",
+      "pinyin": "zì jǐ",
+      "meaning_id": "EN: oneself",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_297",
+      "hanzi": "总是",
+      "pinyin": "zǒng shì",
+      "meaning_id": "EN: always",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_298",
+      "hanzi": "最近",
+      "pinyin": "zuì jìn",
+      "meaning_id": "ini (jamak)",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_299",
+      "hanzi": "作业",
+      "pinyin": "zuò yè",
+      "meaning_id": "sekolah",
+      "part_of_speech": "kata",
+      "examples": []
+    },
+    {
+      "id": "hsk3_300",
+      "hanzi": "作用",
+      "pinyin": "zuò yòng",
+      "meaning_id": "hasil",
+      "part_of_speech": "kata",
+      "examples": []
+    }
   ]
 }
